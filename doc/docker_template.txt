@@ -1,0 +1,26 @@
+# Basis-Image: Leichtes Python 3.12
+FROM python:3.12-slim
+
+# Working Directory
+WORKDIR /app
+
+# Installiere System-Abhängigkeiten (für Tools wie Serper oder Code-Exec)
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    build-essential \
+    docker.io \
+    && rm -rf /var/lib/apt/lists/*
+
+# Kopiere requirements und installiere Python-Pakete
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Kopiere App-Code (wird via Volume überschrieben)
+COPY . .
+
+# Expose Port (falls GUI/Server)
+EXPOSE 8000
+
+# Standard-CMD (überschrieben in compose)
+CMD ["tail", "-f", "/dev/null"]  # Hält Container am Laufen

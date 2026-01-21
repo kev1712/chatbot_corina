@@ -1,0 +1,48 @@
+# crewai==0.51.1  # Aktuelle Version, prüfe mit pip show crewai
+# crewai-tools==0.8.3
+# langchain-community
+# langchain-anthropic
+# # openai  # Oder grok-python-sdk
+# streamlit  # Optional für GUI
+
+# CrewAI Framework (standalone, no LangChain dependency)
+crewai==1.7.0
+crewai-tools==1.7.0
+
+# Streamlit
+streamlit==1.52.1
+
+# Database
+psycopg2-binary==2.9.10
+sqlalchemy==2.0.45
+alembic==1.13.1
+
+# Configuration
+python-dotenv==1.1.1
+
+# Data Processing
+pandas==2.2.0
+
+# Optional: Only if you need LangChain tools specifically
+# langchain==0.3.20
+# langchain-openai==0.3.1
+
+# Optional: Twilio for SMS/Phone capabilities
+twilio>=9.0.0
+
+# Date/Time handling (falls nicht Standard-Library ausreicht)
+python-dateutil>=2.8.0
+
+# OpenAI API
+openai>=1.0.0
+
+# Flask (für Webhook)
+flask>=3.0.0
+
+# Google Calendar API
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
+
+# Validation
+regex==2024.9.11  # Unicode-aware regex

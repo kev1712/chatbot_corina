@@ -1,0 +1,74 @@
+# ==========================================
+# Core Dependencies
+# ==========================================
+
+# Streamlit - Web Framework
+streamlit==1.30.0
+
+# SQLAlchemy - ORM & Database
+sqlalchemy==2.0.25
+
+# Alembic - Database Migrations
+alembic==1.13.1
+
+# ==========================================
+# Database Drivers
+# ==========================================
+
+# PostgreSQL Driver (Production)
+psycopg2-binary==2.9.9
+
+# SQLite (Built-in für Development)
+# Keine extra Dependency nötig
+
+# ==========================================
+# Data Processing
+# ==========================================
+
+# Pandas - DataFrames
+pandas==2.1.4
+
+# NumPy - Numerische Operationen
+numpy==1.26.3
+
+# ==========================================
+# Validation & Utilities
+# ==========================================
+
+# Python-dotenv - Environment Variables
+python-dotenv==1.0.0
+
+# ==========================================
+# Development Dependencies (Optional)
+# ==========================================
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Code Quality
+black==23.12.1
+flake8==7.0.0
+mypy==1.8.0
+
+# Type Stubs
+types-python-dateutil==2.8.19.14
+
+# ==========================================
+# Production Dependencies (Optional)
+# ==========================================
+
+# Gunicorn - WSGI Server (falls nötig)
+# gunicorn==21.2.0
+
+# Logging
+# loguru==0.7.2
+
+# Monitoring
+# sentry-sdk==1.39.2
+
+# ==========================================
+# Version Notes
+# ==========================================
+# Python Version: 3.11+
+# Last Updated: 2025-01-08

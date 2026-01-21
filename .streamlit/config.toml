@@ -1,0 +1,68 @@
+# ==========================================
+# Streamlit Configuration
+# ==========================================
+# Dokumentation: https://docs.streamlit.io/library/advanced-features/configuration
+
+[theme]
+# Primary Color (Material Blue)
+primaryColor = "#2196F3"
+
+# Background Colors
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F5"
+
+# Text Color
+textColor = "#262730"
+
+# Font
+font = "sans serif"
+
+[server]
+# Server Port
+port = 8501
+
+# Headless Mode (für Docker/Production)
+headless = true
+
+# Enable CORS (falls API-Zugriff nötig)
+enableCORS = false
+
+# Enable XSRF Protection
+enableXsrfProtection = true
+
+# Max Upload Size (200 MB)
+maxUploadSize = 200
+
+# Max Message Size (200 MB)
+maxMessageSize = 200
+
+# File Watcher Type
+fileWatcherType = "auto"
+
+[browser]
+# Sammelt keine Usage Stats
+gatherUsageStats = false
+
+# Server Address (für externe Zugriffe)
+# serverAddress = "0.0.0.0"  # Nur für Production
+
+[runner]
+# Magic Commands deaktivieren (Performance)
+magicEnabled = false
+
+# Fast Reruns
+fastReruns = true
+
+[client]
+# Toolbar Mode
+toolbarMode = "minimal"
+
+# Show Error Details
+showErrorDetails = true
+
+[logger]
+# Log Level
+level = "info"
+
+# Message Format
+messageFormat = "%(asctime)s %(message)s"

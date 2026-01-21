@@ -1,0 +1,3 @@
+Füge ein formular hinzu, dass einen appointments erstellen lässt, welche aus termin datum und termin uhrzeit, eine verknüpfung zum kontakt und eine notizfeld beinhalten soll. Das Ergebnis soll ein Datenbankeintrag sein, welcher in einem multiselect
+
+kann in streamlit anstatt eine selectbox für die sortier optionen zu verwenden könnte ein klick auf den spaltenheader die sortierung der tabelle aufsteigend oder absteigend durchführen?

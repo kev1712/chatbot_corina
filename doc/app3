@@ -1,0 +1,130 @@
+# app.py – Dein ultimatives WhatsApp-Terminplaner-Dashboard 2025
+import streamlit as st
+import pandas as pd
+from datetime import datetime, timedelta
+import os
+import json
+import queue
+import threading
+# from whatsapp_terminplaner_final import (
+#     terminplanung_durchführen,
+#     generiere_schulkalender,
+#     sende_nachricht,
+#     match_termin
+# )
+
+# ==================== STREAMLIT DESIGN ====================
+st.set_page_config(
+    page_title="WhatsApp Terminplaner Pro",
+    page_icon="calendar",
+    layout="wide",
+    initial_sidebar_state="expanded",
+    menu_items={"Get Help": "https://deinefirma.de", "Report a bug": None}
+)
+
+# Custom CSS für Schönheit
+st.markdown("""
+<style>
+    .big-font {font-size:50px !important; font-weight:bold; text-align:center; color:#1E90FF;}
+    .status-box {padding: 15px; border-radius: 10px; text-align: center; margin: 10px 0;}
+    .success {background-color: #d4edda; color: #155724;}
+    .warning {background-color: #fff3cd; color: #856404;}
+    .danger {background-color: #f8d7da; color: #721c24;}
+    .info {background-color: #d1ecf1; color: #0c5460;}
+</style>
+""", unsafe_allow_html=True)
+
+# ==================== TITEL ====================
+col1, col2 = st.columns([1, 4])
+with col1:
+    st.image("https://em-content.zobj.net/source/telegram/358/calendar_1f4c5.webp", width=100)
+with col2:
+    st.markdown('<p class="big-font">WhatsApp Terminplaner Pro</p>', unsafe_allow_html=True)
+st.markdown("**Plane Termine mit Kunden per WhatsApp – vollautomatisch & kollisionsfrei**")
+
+# ==================== SIDEBAR – EINGABE ====================
+with st.sidebar:
+    st.header("Neue Terminrunde starten")
+    st.info("Trage Kunden & Termine ein – dann klick auf Start!")
+
+    kunden_input = st.text_area(
+        "Kunden (Name, WhatsApp-Nummer pro Zeile)",
+        height=200,
+        placeholder="Anna Müller, whatsapp:+491234567890\nTom Schmidt, whatsapp:+491987654321"
+    )
+
+    termine_input = st.text_area(
+        "Verfügbare Termine (einer pro Zeile)",
+        height=200,
+        placeholder="2025-12-15 10:00\n2025-12-15 11:00\n2025-12-15 14:00"
+    )
+
+    if st.button("Terminplanung starten", type="primary", use_container_width=True):
+        if not kunden_input.strip() or not termine_input.strip():
+            st.error("Bitte Kunden und Termine eingeben!")
+        else:
+            with st.spinner("Kontaktiere Kunden per WhatsApp... Dies kann einige Minuten dauern."):
+                kunden = []
+                for line in kunden_input.split("\n"):
+                    if "," in line:
+                        name, tel = line.split(",", 1)
+                        kunden.append({"name": name.strip(), "telefon": tel.strip()})
+
+                termine = [t.strip() for t in termine_input.split("\n") if t.strip()]
+
+                # Starte in separatem Thread (damit Streamlit nicht blockiert)
+                # threading.Thread(
+                #     target=terminplanung_durchführen,
+                #     args=(kunden, termine),
+                #     daemon=True
+                # ).start()
+
+                st.success("Terminplanung gestartet! Kunden werden nacheinander angeschrieben.")
+                st.balloons()
+
+# ==================== HAUPTBEREICH – LIVE KALENDER ====================
+st.header("Aktueller Schul-Wochenkalender (Mo–Fr)")
+
+if st.button("Kalender aktualisieren", type="secondary"):
+    st.rerun()
+
+if os.path.exists("Schul_Wochenkalender.md"):
+    with open("Schul_Wochenkalender.md", "r", encoding="utf-8") as f:
+        st.markdown(f.read(), unsafe_allow_html=True)
+else:
+    st.info("Noch kein Kalender vorhanden – starte eine Terminrunde!")
+
+# ==================== STATUS TABELLE ====================
+st.header("Live-Status der Kunden")
+
+if os.path.exists("gebuchte_termine.json"):
+    with open("gebuchte_termine.json", "r", encoding="utf-8") as f:
+        status_data = json.load(f)
+else:
+    status_data = {}
+
+if status_data:
+    df = pd.DataFrame([
+        {
+            "Kunde": name,
+            "Status": "Buchung erfolgreich" if termin else "Keine Buchung",
+            "Termin": termin or "—",
+            "Icon": "Buchung erfolgreich" if termin else "Ausstehend"
+        }
+        for name, termin in status_data.items()
+    ])
+    st.dataframe(df, use_container_width=True, hide_index=True)
+else:
+    st.info("Noch keine Buchungen – starte die Planung!")
+
+# ==================== FOOTER ====================
+st.markdown("---")
+col1, col2, col3 = st.columns(3)
+with col1:
+    st.markdown("**Entwickelt mit** OpenAI • Twilio • Google Calendar")
+with col2:
+    st.markdown("**Hosting:** Streamlit Cloud / ngrok / lokal")
+with col3:
+    st.markdown("**Version:** 2025 Pro Edition")
+
+st.markdown("<p style='text-align: center; color: grey;'>© 2025 Dein Unternehmen – Der beste WhatsApp-Terminplaner der Welt</p>", unsafe_allow_html=True)

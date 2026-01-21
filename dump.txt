@@ -1,0 +1,429 @@
+[theme]
+primaryColor="#87CEEB"
+
+[theme.sidebar]
+primaryColor="darkGoldrod"
+
+
+
+
+# import streamlit.components.v1 as components
+
+# # Nach dem Data Editor:
+# # ✅ Erzwinge Blur Event vor Speichern
+# components.html(
+#     """
+#     <script>
+#     // Blur active element when clicking outside editor
+#     document.addEventListener('click', function(e) {
+#         if (document.activeElement) {
+#             document.activeElement.blur();
+#         }
+#     });
+#     </script>
+#     """,
+#     height=0
+# )
+
+# def dataframe_hash(df: pd.DataFrame) -> str:
+#     """
+#     Erstellt einen Hash für DataFrame-Inhalt
+#     """
+#     import hashlib
+    
+#     # Sortiere DataFrame konsistent
+#     df_sorted = df.copy()
+#     df_sorted = df_sorted.sort_values(by=list(df_sorted.columns)).reset_index(drop=True)
+    
+#     # Konvertiere zu String
+#     df_str = df_sorted.to_json(orient='records')
+    
+#     # Hash erstellen
+#     return hashlib.md5(df_str.encode()).hexdigest()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def clean_string(value):
+    """
+    Entfernt eckige Klammern und Quotes aus Strings
+    "['Max']" → "Max"
+    """
+    # if pd.isna(value) or value is None:
+    #     return ""
+    
+    # Zu String konvertieren
+    s = str(value)
+    
+    # Entferne führende/folgende eckige Klammern und Quotes
+    s = s.strip()
+    
+    # Pattern: ['text'] oder ["text"]
+    # Entferne äußere [ ]
+    if s.startswith('[') and s.endswith(']'):
+        s = s[1:-1]  # Entferne erstes und letztes Zeichen
+    
+    # Entferne Quotes (einfach und doppelt)
+    s = s.strip('"').strip("'")
+    
+    return s.strip()
+
+# def normalize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
+#     """
+#     Stellt sicher dass alle Werte Strings sind, keine Listen
+#     """
+#     df = df.copy()
+    
+#     for col in df.columns:
+#         if col == '🗑':  # Skip boolean columns
+#             continue
+            
+#         # Konvertiere Listen zu Strings
+#         df[col] = df[col].apply(lambda x: 
+#             x[0] if isinstance(x, list) and len(x) > 0 dataframes_equal
+#             else '' if isinstance(x, list) 
+#             else str(x) if pd.notna(x) 
+#             else ''
+#         )
+    
+#     _logger.debug(f"DataFrame normalisiert: {df.dtypes.to_dict()}")
+#     return df
+
+def clean_column(series):
+    return series.apply(lambda x: x[0] if isinstance(x, list) and len(x) == 1 else x)
+
+
+
+
+
+
+
+
+
+
+
+# def load_contacts():
+#     session = Session()
+#     try:
+#         # contacts = session.query(Contact).all()
+#         contacts = ContactRepository.get_all()
+#         df = pd.DataFrame([{
+#             'id': c.id,
+#             'Name': c.name,
+#             'WhatsApp Nummer': c.whatsapp_number
+#         } for c in contacts])
+#         return df if not df.empty else pd.DataFrame(columns=['id', 'Name', 'WhatsApp Nummer'])
+#     finally:
+#         session.close()
+
+
+# def save_contacts(df):
+#     session = Session()
+#     try:
+#         # Alle bestehenden Kontakte löschen
+#         session.query(Contact).delete()
+        
+#         # Neue Kontakte einfügen
+#         for _, row in df.iterrows():
+#             if pd.notna(row['Name']) and pd.notna(row['WhatsApp Nummer']):
+#                 contact = Contact(
+#                     name=str(row['Name']),
+#                     whatsapp_number=str(row['WhatsApp Nummer'])
+#                 )
+#                 session.add(contact)
+        
+#         session.commit()
+#         return True
+#     except Exception as e:
+#         session.rollback()
+#         st.error(f"Fehler beim Speichern: {e}")
+#         return False
+#     finally:
+#         session.close()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# st.session_state.contacts = pd.DataFrame({
+    #     'Name': ['Max Mustermann', 'Anna Schmidt'],
+    #     'WhatsApp Nummer': ['+43 664 1234567', '+43 660 7654321']
+    # })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# if len(display_df) == 0:
+#     # Leere Zeile mit expliziten Strings
+#     display_df = pd.DataFrame({
+#         'Name': [''],  # ✅ String, nicht leer!
+#         'WhatsApp Nummer': ['']
+#     })
+
+# display_df = display_df.astype({
+#     'Name': 'str',
+#     'WhatsApp Nummer': 'str'
+# })
+# for col in ['Name', 'WhatsApp Nummer']:
+#     display_df[col] = display_df[col].apply(
+#         lambda x: x[0] if isinstance(x, list) and len(x) > 0 else str(x)
+#     )
+
+# display_df['Name'] = display_df['Name'].astype(str)
+# display_df['WhatsApp Nummer'] = display_df['WhatsApp Nummer'].astype(str)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# if st.session_state.current_editor_data is not None:
+#     edited_df = st.session_state.current_editor_data
+
+# if 'current_editor_data' not in st.session_state:
+#     st.session_state.current_editor_data = edited_df
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Verwendung:
+# original_hash = dataframe_hash(st.session_state.contacts)
+# current_hash = dataframe_hash(st.session_state.editor_data[['Name', 'WhatsApp Nummer']])
+
+
+
+# # Speichern Button
+# col1, col2 = st.columns([1, 4])
+# with col1:
+#     if st.button("💾 Speichern", type="primary"):
+#         st.session_state.contacts = edited_df
+#         st.success(f"{len(edited_df)} Kontakte gespeichert!")
+
+# with col2:
+#     if st.button("🗑️ Alle löschen"):
+#         st.session_state.contacts = pd.DataFrame({
+#             'Name': [],
+#             'WhatsApp Nummer': []
+#         })
+#         st.rerun()
+
+
+
+
+
+
+
+
+
+# with col2:
+#     if st.button("🔄 Neu laden"):
+#         st.session_state.contacts = load_contacts()
+#         st.rerun()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# if 'editor_data' not in st.session_state:
+#     st.session_state.editor_data = edited_df
+
+
+# Warnung wenn unsaved changes
+# if 'editor_data' in st.session_state: #and st.session_state.current_editor_data is not None:
+    # Prüfe ob es ungespeicherte Änderungen gibt
+    # if not st.session_state.contacts.equals(st.session_state.current_editor_data):
+
+
+
+
+
+
+# display_df = normalize_dataframe(
+#     st.session_state.contacts[['Name', 'WhatsApp Nummer']].copy()
+# )
+
+
+
+
+
+
+
+
+
+
+
+
+
+def on_data_change():
+    """Wird aufgerufen wenn Data Editor geändert wird"""
+    # Aktualisiere Session State mit neuesten Änderungen
+    _logger.info('on_data_change: {}'.format('hello'))
+    # if 'current_editor_data' in st.session_state:
+    #     st.session_state.current_editor_data = st.session_state.editor_data
+    # st.rerun()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def dataframes_equal(df1: pd.DataFrame, df2: pd.DataFrame) -> bool:
+    """
+    Robuster DataFrame-Vergleich (funktioniert auch mit Listen!)
+    """
+
+    _logger.info(' are they eqaul {} with current {}'.format(st.session_state.editor_data, st.session_state.contacts))
+
+    # Beide leer?
+    if len(df1) == 0 and len(df2) == 0:
+        return True
+    
+    # Unterschiedliche Länge?
+    # if len(df1) != len(df2):
+    #     return False
+    
+    # Gemeinsame Spalten
+    common_cols = sorted(list(set(df1.columns) & set(df2.columns)))
+    # if not common_cols:
+    #     return False
+    
+    try:
+        # Kopieren und normalisieren
+        df1_norm = df1[common_cols].copy().reset_index(drop=True)
+        df2_norm = df2[common_cols].copy().reset_index(drop=True)
+
+        _logger.info(' are they eqaul {}'.format(df1_norm.equals(df2_norm)))
+        
+        # # ✅ WICHTIG: Strings bereinigen (Listen entfernen!)
+        # for col in common_cols:
+        #     df1_norm[col] = df1_norm[col].apply(clean_string)
+        #     df2_norm[col] = df2_norm[col].apply(clean_string)
+        
+        # Sortieren
+        # df1_norm = df1_norm.sort_values(by=common_cols).reset_index(drop=True)
+        # df2_norm = df2_norm.sort_values(by=common_cols).reset_index(drop=True)
+
+        # Vergleichen
+        return df1_norm.equals(df2_norm)
+        
+    except Exception as e:
+        _logger.error(f"Fehler beim DataFrame-Vergleich: {e}", exc_info=True)
+        # Bei Fehler: Assume unterschiedlich
+        return False
+
+
+
+
+
+
+
+
+
+# _logger.info('### df 12 {}'.format(df))
+    # for contact in contacts:
+    #     _logger.info('contact name 222{} and type: {}'.format(contact.name, type(contact)))
+    # # df = normalize_dataframe(df)
+    # for contact in contacts:
+    #     _logger.info('contact name 333 {} and type: {}'.format(contact.name, type(contact)))

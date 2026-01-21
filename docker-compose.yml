@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .  # Aktueller Ordner (enthält Dockerfile, requirements.txt)
+      dockerfile: Dockerfile
+    container_name: crewai_streamlit_container
+    ports:
+      - "8501:8501"  # Für Streamlit-GUI oder FastAPI, falls genutzt 8000
+      - "5000:5000"
+    volumes:
+      - ./:/app  # Mountet deinen Code (main.py, etc.) für Live-Edits
+      - ./logs:/app/logs  # Für Ausgaben/Logs
+    environment:
+      - PYTHONUNBUFFERED=1  # ✅ Wichtig!
+      - TWILIO_SID=${TWILIO_SID}
+      - TWILIO_TOKEN=${TWILIO_TOKEN}
+      - TWILIO_NUMBER=${TWILIO_NUMBER}
+      #  - DATABASE_URL=postgresql://crewai:${POSTGRES_PASSWORD:-changeme123}@postgres:5432/crewai_db
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+      # - OLLAMA_HOST=${OLLAMA_HOST}
+    depends_on:
+      # - ollama  # Optional, falls Ollama genutzt
+      - db      # Optional, für DB-Memory
+      # db:
+      #   condition: service_healthy
+    # command: >
+    #   bash -c "
+    #     pip install -r requirements.txt &&
+    #     python main.py  # Ersetze durch dein Skript (z.B. streamlit run app.py --server.port=8000)
+    #   "
+    restart: unless-stopped
+    networks: 
+      - crewai_network
+
+  # ollama:  # Optional: Lokales LLM (z.B. für privacy-sensitive Tasks)
+  #   image: ollama/ollama:latest
+  #   container_name: ollama-container
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama:/root/.ollama  # Persistiert Modelle
+  #   command: serve
+  #   restart: unless-stopped
+
+  db:  # Optional: PostgreSQL für CrewAI-Memory (z.B. mit crewai-tools)
+    image: postgres:16
+    container_name: crewai-db
+    # environment:
+    #   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    #   POSTGRES_DB: ${POSTGRES_DB}
+    #   POSTGRES_USER: ${POSTGRES_USER}
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5431:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    networks: 
+      - crewai_network
+    # healthcheck:
+    #   test: ["CMD-SHELL", "pg_isready -U crewai"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 5
+
+  # streamlit:
+  #   build: .
+  #   container_name: streamlit_app
+  #   ports:
+  #     - "8501:8501"
+  #   volumes:
+  #     - .:/app
+  #   restart: unless-stopped
+
+volumes:
+  # ollama:
+  postgres_data:
+    driver: local
+
+networks:
+  crewai_network:
+    driver: bridge
